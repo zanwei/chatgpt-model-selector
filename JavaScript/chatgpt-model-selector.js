@@ -196,11 +196,8 @@ class ChatGPTModelSelector extends HTMLElement {
         padding: 0 10px 0 12px;
         gap: 8px;
         text-align: left;
-        transition: background-color 120ms var(--ease-out);
       }
-      .row:hover { background: #F5F5F7; }
-      .row:active { background: #EFEFF1; }
-      .row:focus-visible, .adv-chip:focus-visible, .back-btn:focus-visible {
+      .adv-chip:focus-visible, .back-btn:focus-visible {
         outline: 2px solid var(--blue);
         outline-offset: 2px;
       }
@@ -415,24 +412,24 @@ class ChatGPTModelSelector extends HTMLElement {
 
     <div class="popover" role="dialog" aria-label="Model settings">
       <div class="view view-menu">
-        <button class="row" data-row="model">
+        <div class="row" data-row="model">
           <span class="k">Model</span><span class="v model-v">GPT-5.4</span>
           <svg class="c" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M4.25 2.5 7.75 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </button>
-        <button class="row" data-row="effort">
+        </div>
+        <div class="row" data-row="effort">
           <span class="k">Effort</span><span class="v effort-v">Medium</span>
           <svg class="c" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M4.25 2.5 7.75 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </button>
-        <button class="row" data-row="speed">
+        </div>
+        <div class="row" data-row="speed">
           <span class="k">Speed</span><span class="v">Fast</span>
           <svg class="c" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M4.25 2.5 7.75 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </button>
+        </div>
         <div class="divider" role="separator"></div>
         <div class="adv-chip-wrap">
           <button class="adv-chip">
@@ -508,7 +505,6 @@ class ChatGPTModelSelector extends HTMLElement {
     this.$canvas = $('.sparkles');
     this.$confetti = $('.confetti');
     this.$effortV = $('.effort-v');
-    this.$firstRow = $('.row');
 
     if (this.hasAttribute('value')) {
       this.#index = this.#clampIndex(parseInt(this.getAttribute('value'), 10));
@@ -690,7 +686,7 @@ class ChatGPTModelSelector extends HTMLElement {
     this.#layoutSlider();
     this.#sizeCanvas();
     // sparkle loop starts when the advanced view is shown, not while the menu hides it
-    this.$firstRow.focus({ preventScroll: true });
+    this.$advChip.focus({ preventScroll: true });
   }
 
   #close() {
