@@ -6,6 +6,8 @@ Inspired by [ChatGPT](https://chatgpt.com). This is an independent UI recreation
 
 ## Demo
 
+https://github.com/user-attachments/assets/1025109b-c19d-42a1-8fb4-a035cc104bbf
+
 Open `index.html` in a browser, or serve the folder locally:
 
 ```bash
